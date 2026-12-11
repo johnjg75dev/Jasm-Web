@@ -3,7 +3,6 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install
 COPY server.js ./
-COPY config.yaml ./
 ENV PLATFORM_CONFIG=/app/config.yaml
 EXPOSE 3002
 CMD ["node", "server.js"]
