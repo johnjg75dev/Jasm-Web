@@ -88,7 +88,7 @@ function htmlPage(title, body) {
   function setAuthUI(authenticated, username) {
     const nav = document.getElementById('nav');
     if (authenticated) {
-      nav.innerHTML = '<a href="/sessions">Sessions</a> <a href="/logout" style="color:#fca5a5;">Logout (${username})</a>';
+      nav.innerHTML = '<a href="/sessions">Sessions</a> <a href="/logout" style="color:#fca5a5;">Logout (' + username + ')</a>';
     } else {
       nav.innerHTML = '<a href="/login">Login</a> <a href="/register">Register</a>';
     }
