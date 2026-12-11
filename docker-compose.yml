@@ -1,8 +1,8 @@
 services:
   gateway:
     build:
-      context: .
-      dockerfile: gateway/Dockerfile
+      context: ./gateway
+      dockerfile: Dockerfile
     ports:
       - "8080:8080"
     volumes:
@@ -17,8 +17,8 @@ services:
 
   auth:
     build:
-      context: .
-      dockerfile: auth/Dockerfile
+      context: ./auth
+      dockerfile: Dockerfile
     ports:
       - "3001:3001"
     volumes:
@@ -29,8 +29,8 @@ services:
 
   session-manager:
     build:
-      context: .
-      dockerfile: session-manager/Dockerfile
+      context: ./session-manager
+      dockerfile: Dockerfile
     ports:
       - "3002:3002"
     volumes:
@@ -41,8 +41,8 @@ services:
 
   streaming:
     build:
-      context: .
-      dockerfile: streaming/Dockerfile
+      context: ./streaming
+      dockerfile: Dockerfile
     ports:
       - "3003:3003"
     volumes:
@@ -53,8 +53,8 @@ services:
 
   persistence:
     build:
-      context: .
-      dockerfile: persistence/Dockerfile
+      context: ./persistence
+      dockerfile: Dockerfile
     ports:
       - "3004:3004"
     volumes:
