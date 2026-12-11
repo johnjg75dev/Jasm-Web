@@ -1,0 +1,68 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PLATFORM_CONFIG=/app/config.yaml
+    depends_on:
+      - auth
+      - session-manager
+      - streaming
+    restart: unless-stopped
+
+  auth:
+    build:
+      context: .
+      dockerfile: auth/Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PLATFORM_CONFIG=/app/config.yaml
+    restart: unless-stopped
+
+  session-manager:
+    build:
+      context: .
+      dockerfile: session-manager/Dockerfile
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PLATFORM_CONFIG=/app/config.yaml
+    restart: unless-stopped
+
+  streaming:
+    build:
+      context: .
+      dockerfile: streaming/Dockerfile
+    ports:
+      - "3003:3003"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PLATFORM_CONFIG=/app/config.yaml
+    restart: unless-stopped
+
+  persistence:
+    build:
+      context: .
+      dockerfile: persistence/Dockerfile
+    ports:
+      - "3004:3004"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - /var/lib/platform/volumes:/var/lib/platform/volumes
+    environment:
+      - PLATFORM_CONFIG=/app/config.yaml
+    restart: unless-stopped
+
+volumes:
+  platform-volumes:

@@ -1,0 +1,78 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  domain_pattern: "*.alphabitlabs.local"
+
+auth:
+  mode: "local"
+  open_registration: true
+  default_role: "user"
+
+branding:
+  app_name: "AlphaBit Labs Streaming"
+  logo_url: "/static/logo.png"
+  primary_color: "#0066cc"
+  theme: "light"
+
+images:
+  - id: ubuntu-desktop
+    name: "Ubuntu Desktop"
+    image: "alphabitlabs/ubuntu-desktop:latest"
+    type: "desktop"
+    vnc_port: 5900
+    novnc_port: 6080
+    default_quota:
+      max_sessions: 1
+      cpu_limit: "2"
+      memory_limit: "4g"
+  - id: android-studio
+    name: "Android Studio"
+    image: "alphabitlabs/android-studio:latest"
+    type: "desktop"
+    vnc_port: 5900
+    novnc_port: 6080
+    default_quota:
+      max_sessions: 1
+      cpu_limit: "4"
+      memory_limit: "8g"
+  - id: vs-code
+    name: "VS Code"
+    image: "alphabitlabs/vs-code:latest"
+    type: "desktop"
+    vnc_port: 5900
+    novnc_port: 6080
+    default_quota:
+      max_sessions: 2
+      cpu_limit: "2"
+      memory_limit: "4g"
+  - id: pycharm
+    name: "JetBrains PyCharm"
+    image: "alphabitlabs/pycharm:latest"
+    type: "desktop"
+    vnc_port: 5900
+    novnc_port: 6080
+    default_quota:
+      max_sessions: 1
+      cpu_limit: "4"
+      memory_limit: "8g"
+  - id: firefox
+    name: "Firefox"
+    image: "alphabitlabs/firefox:latest"
+    type: "desktop"
+    vnc_port: 5900
+    novnc_port: 6080
+    default_quota:
+      max_sessions: 3
+      cpu_limit: "1"
+      memory_limit: "2g"
+
+persistence:
+  base_path: "/var/lib/platform/volumes"
+  per_user_volume: true
+
+security:
+  block_docker_socket: true
+  block_host_access: true
+  block_cross_user_access: true
+  run_as_non_root: true
+  cap_drop_all: true
