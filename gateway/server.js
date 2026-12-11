@@ -20,7 +20,7 @@ function validateConfig() {
 
 validateConfig();
 
-const GATEWAY_PORT = config.server?.port ?? 8080;
+const GATEWAY_PORT = config.server?.port ?? 8899;
 const BRANDING = config.branding || {};
 const IMAGES = config.images || [];
 const AUTH_URL = 'http://localhost:3001';

@@ -14,13 +14,13 @@ The platform runs on a single host with Docker. Make sure Docker and Docker Comp
 docker compose up --build -d
 ```
 
-Once running, open your browser to `http://localhost:8080`.
+Once running, open your browser to `http://localhost:8899`.
 
 ---
 
 ## 1. Register an account
 
-1. Go to `http://localhost:8080/register`.
+1. Go to `http://localhost:8899/register`.
 2. Enter a username and password.
 3. Click **Create an account**.
 
@@ -32,7 +32,7 @@ If registration succeeds, you'll see a confirmation with a link to log in. If th
 
 ## 2. Log in
 
-1. Go to `http://localhost:8080/login`.
+1. Go to `http://localhost:8899/login`.
 2. Enter your username and password.
 3. Click **Login**.
 
@@ -88,7 +88,7 @@ Jasm-Web runs entirely on one host using Docker Compose. Five services plus an A
 
 | Service | Port | Role |
 |---|---|---|
-| gateway | 8080 | Public entry point; routes to other services |
+| gateway | 8899 | Public entry point; routes to other services |
 | auth | 3001 | Local registration, login, and session validation |
 | session-manager | 3002 | Launches and stops desktop sessions |
 | streaming | 3003 | Maps sessions to noVNC streaming endpoints |
@@ -100,7 +100,7 @@ Each user gets an isolated volume under `/var/lib/platform/volumes` on the host,
 
 ## Troubleshooting
 
-- **Can't reach `http://localhost:8080`** — Make sure `docker compose up --build -d` completed and all containers are healthy (`docker compose ps`).
+- **Can't reach `http://localhost:8899`** — Make sure `docker compose up --build -d` completed and all containers are healthy (`docker compose ps`).
 - **Registration closed** — Open registration is disabled on this host. Contact the host administrator.
 - **Launch fails** — Confirm you're logged in, then try again. Check `docker compose logs` for service errors.
-- **noVNC doesn't open** — Make sure pop-ups are allowed for `localhost:8080`, then click **Open noVNC** from the Sessions page.
+- **noVNC doesn't open** — Make sure pop-ups are allowed for `localhost:8899`, then click **Open noVNC** from the Sessions page.

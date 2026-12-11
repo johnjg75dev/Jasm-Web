@@ -40,7 +40,7 @@ docker compose up --build -d
 docker compose ps
 
 # Open the gateway in your browser
-open http://<your-host-ip>:8080
+open http://<your-host-ip>:8899
 ```
 
 Then register an account (or log in), launch a desktop session, and open the noVNC stream from the Sessions page.
@@ -49,13 +49,13 @@ Then register an account (or log in), launch a desktop session, and open the noV
 
 | Service | Port | Purpose |
 |---|---|---|
-| Gateway | 8080 | Web UI, auth proxy, session launch/stop |
+| Gateway | 8899 | Web UI, auth proxy, session launch/stop |
 | Auth | 3001 | Local user accounts, login, sessions |
 | Session Manager | 3002 | Launch and stop desktop sessions |
 | Streaming | 3003 | noVNC stream endpoints per session |
 | Persistence | 3004 | Per-user volume provisioning |
 
-Only port 8080 needs to be exposed externally; the rest are internal to the host.
+Only port 8899 needs to be exposed externally; the rest are internal to the host.
 
 All services read `config.yaml` at startup and validate required config fields, failing fast on invalid config.
 
@@ -110,7 +110,7 @@ Jasm-Web lets users register, log in, launch a containerized desktop or app (Ubu
 ├── README.md                 # This file
 ├── .gitignore
 ├── auth/                     # Auth service (port 3001) — local accounts, roles, sessions
-├── gateway/                  # API gateway (port 8080) — public entry point, session stop
+├── gateway/                  # API gateway (port 8899) — public entry point, session stop
 ├── persistence/              # Persistence service (port 3004) — per-user host volumes
 ├── session-manager/          # Session manager (port 3002) — launch/stop sessions
 ├── streaming/                # Streaming service (port 3003) — session → noVNC mapping
@@ -128,7 +128,7 @@ Each service contains its own `server.js`, `package.json`, `package-lock.json`, 
 
 | Service | Port | Role |
 |---|---|---|
-| gateway | 8080 | Public entry point; routes to other services |
+| gateway | 8899 | Public entry point; routes to other services |
 | auth | 3001 | Local user registration, login, session validation |
 | session-manager | 3002 | Launches and stops desktop sessions |
 | streaming | 3003 | Maps sessions to noVNC streaming endpoints |
@@ -140,7 +140,7 @@ Each service contains its own `server.js`, `package.json`, `package-lock.json`, 
 docker compose up --build -d
 ```
 
-The gateway is then available at `http://localhost:8080`. Register an account, log in, and launch a desktop from the browser.
+The gateway is then available at `http://localhost:8899`. Register an account, log in, and launch a desktop from the browser.
 
 All services read `config.yaml` via the `PLATFORM_CONFIG` environment variable, so branding, theme, image list, quotas, and security defaults can be changed without editing code.
 

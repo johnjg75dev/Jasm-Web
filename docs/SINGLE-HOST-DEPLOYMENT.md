@@ -52,7 +52,7 @@ Key settings to review:
 
 | Setting | Purpose |
 |---|---|
-| `server.port` | Gateway port (default 8080) |
+| `server.port` | Gateway port (default 8899) |
 | `auth.open_registration` | Allow self-registration (default true) |
 | `images[*]` | Add/remove available desktop images |
 | `persistence.base_path` | Where user volumes live (default `/var/lib/platform/volumes`) |
@@ -83,7 +83,7 @@ docker compose ps
 Open the gateway in your browser:
 
 ```
-http://<your-host-ip>:8080
+http://<your-host-ip>:8899
 ```
 
 Register a user (or log in if open registration is off), then launch a desktop. Streaming is served through noVNC in the browser.
@@ -92,13 +92,13 @@ Register a user (or log in if open registration is off), then launch a desktop. 
 
 | Service | Container port | Host port |
 |---|---|---|
-| Gateway | 8080 | 8080 |
+| Gateway | 8899 | 8899 |
 | Auth | 3001 | 3001 |
 | Session Manager | 3002 | 3002 |
 | Streaming | 3003 | 3003 |
 | Persistence | 3004 | 3004 |
 
-Only port 8080 needs to be exposed externally; the rest are internal.
+Only port 8899 needs to be exposed externally; the rest are internal.
 
 ## Managing images
 

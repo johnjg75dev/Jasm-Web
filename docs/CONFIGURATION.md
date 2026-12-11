@@ -13,7 +13,7 @@ Branding, theme, images, defaults, quotas, and security settings are all configu
 ```yaml
 server:
   host: "0.0.0.0"
-  port: 8080
+  port: 8899
   domain_pattern: "*.alphabitlabs.local"
 
 auth:
